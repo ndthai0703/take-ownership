@@ -1,0 +1,234 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. MỐC 2 — Root package.json + pyproject.toml": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441952378
+      },
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441960004
+      }
+    ],
+    "2.1 `backend/app/db.py`: engine, tables `products`, `categories`, `orders`, `order_items` per design data models (TEXT string ids)": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441953396
+      }
+    ],
+    "2.2 `backend/app/seed.py`: on empty products table load `seed/seed-products.json` (products + categories arrays, category slug mapping: `laptop`→Laptop, `dien-thoai`→Phone, `may-tinh-bang`→Tablet, `phu-kien`→Accessory); preserve id/name/category/grade/battery/price/stock; same loader backs `npm run seed` (drop + recreate + delete orders)": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441953549
+      }
+    ],
+    "2.3 `backend/app/main.py`: FastAPI app, mount `/api/images/{filename}` from `seed/images/`, startup seed, CORS for the Vite origin": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441953672
+      }
+    ],
+    "3.1 `backend/app/routes/categories.py`: `GET /api/categories` → `[{slug, name}]`": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441953766
+      }
+    ],
+    "3.2 `backend/app/routes/products.py`: `GET /api/products?search=&category=&grade=` (case-insensitive name search, AND-combined filters, SQLAlchemy Core `where`, no raw SQL), `GET /api/products/{id}`, `POST /api/products` (admin create, battery NULL allowed for Accessory), `PUT /api/products/{id}`; product payload returns `category` slug + `category_name`": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441953862
+      }
+    ],
+    "4.1 Vite + React + TS scaffold in `frontend/` (workspace), react-router-dom, Vitest config": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441953954
+      }
+    ],
+    "4.2 `frontend/src/api.ts`: typed fetch wrappers `getCategories()`, `getProducts(filters)`, `getProduct(id)`, `getQuote(items)`, `createOrder(payload)`, admin mutations; all ids typed `string`": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441954088
+      }
+    ],
+    "5.1 `frontend/src/components/`: `GradeBadge` (A green, B marigold, C coral, Parts raspberry, with meanings Like new / Light wear / Visible wear / For parts), `BatteryBar` (bar + numeric percent), `Money` (`Intl.NumberFormat('vi-VN')` + ` ₫`), `Header` (cart count counting every unit)": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441954174
+      }
+    ],
+    "5.2 Global CSS per BRAND.md: light mode, `#F0F4F5` background, white rounded panels, Instrument Sans/Serif/JetBrains Mono": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441954250
+      }
+    ],
+    "6. Home page: grid, search, filters, sold out": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441954331
+      }
+    ],
+    "7. Product detail page": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441954472
+      }
+    ],
+    "8. Checkpoint MỐC 2 — dừng để nhóm duyệt + commit": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441954547
+      }
+    ],
+    "9.1 `backend/app/rules/shipping.py`: `shipping_fee(subtotal)` → 0 if subtotal ≥ 500.000 else 30.000; `total = subtotal + fee`": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441954630
+      }
+    ],
+    "9.2 `backend/app/routes/orders.py`: `POST /api/quote` from `[{product_id, quantity}]` → items (unit price read from DB, line totals), subtotal, shipping_fee, total; 400 on stock violation; same calculation module used by order placement": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441954706
+      }
+    ],
+    "10.1 `backend/app/rules/stock.py`: `validate_and_decrement(conn, items)` — reject quantity ≤ 0 or > stock, sold-out products, in the order transaction": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441954794
+      }
+    ],
+    "10.2 `backend/app/routes/orders.py`: `POST /api/orders` — 4 required non-empty fields (name, phone, email, address, 400 if any empty), single `begin()` transaction re-reading stock, insert order (unique code `TO-000001`, status New, created_at), insert order_items with unit_price snapshot, decrement stock; `GET /api/orders` newest first with lines, subtotal, shipping_fee, total, status": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441954918
+      }
+    ],
+    "11. Cart page": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441955044
+      }
+    ],
+    "12.1 `frontend/src/pages/Checkout.tsx`: form name/phone/email/address, inline error on empty required field, no order created until valid; submission calls `POST /api/orders`": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441955133
+      }
+    ],
+    "12.2 `frontend/src/pages/Confirmation.tsx`: shows order code and total": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441955213
+      }
+    ],
+    "13. Admin products page": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441955304
+      }
+    ],
+    "14. Admin orders page": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441955406
+      }
+    ],
+    "15.1 `backend/tests/test_shipping.py`: fee at 499.999 / 500.000 / above; total = subtotal + fee": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441955496
+      }
+    ],
+    "15.2 `backend/tests/test_stock_orders.py`: buying exactly remaining stock OK, exceeding stock rejected 400, sold-out rejected, missing required field 400, quote total equals order total, stock decremented after order": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441955578
+      }
+    ],
+    "15.3 `backend/tests/test_seed.py`: empty DB seeds 10 products with string ids and 4 categories; tests use their own DB": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441955672
+      }
+    ],
+    "16. Checkpoint MỐC 3 — dừng để nhóm duyệt + commit": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441955766
+      }
+    ],
+    "17. MỐC 4 — Vitest frontend tests": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441955895
+      }
+    ],
+    "18. Playwright e2e order placement": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441956040
+      }
+    ],
+    "19. npm test + npm run seed verified": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441956126
+      }
+    ],
+    "20.1 `agentworks-docs/audit.md`: per success criterion, how it was checked, result, anything unverified": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441956206
+      }
+    ],
+    "20.2 `SUBMISSION.md`: members, URL, how to open, Extras done/not done": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441956290
+      }
+    ],
+    "21. Checkpoint MỐC 4 — dừng để nhóm duyệt + commit": [
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796441956384
+      }
+    ]
+  }
+}
