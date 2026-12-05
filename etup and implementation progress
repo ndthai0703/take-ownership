@@ -1,0 +1,39 @@
+ .kiro/specs/take-ownership-web-shop/design.md      |    9 [32m+[m[31m-[m
+ .kiro/specs/take-ownership-web-shop/tasks.md       |    8 [32m+[m[31m-[m
+ .../specs/take-ownership-web-shop/tasks.meta.json  |   30 [32m+[m
+ .python-version                                    |    1 [32m+[m
+ backend/app/__init__.py                            |    0
+ backend/app/db.py                                  |   72 [32m+[m
+ backend/app/main.py                                |   31 [32m+[m
+ backend/app/routes/__init__.py                     |    0
+ backend/app/routes/orders.py                       |  151 [32m+[m
+ backend/app/routes/products.py                     |   97 [32m+[m
+ backend/app/rules/__init__.py                      |    0
+ backend/app/rules/shipping.py                      |    9 [32m+[m
+ backend/app/rules/stock.py                         |    8 [32m+[m
+ backend/app/seed.py                                |   68 [32m+[m
+ backend/tests/conftest.py                          |   22 [32m+[m
+ backend/tests/test_rules.py                        |  132 [32m+[m
+ frontend/index.html                                |   15 [32m+[m
+ frontend/package.json                              |   24 [32m+[m
+ frontend/src/App.tsx                               |   25 [32m+[m
+ frontend/src/api.ts                                |   96 [32m+[m
+ frontend/src/cart.tsx                              |   52 [32m+[m
+ frontend/src/components.tsx                        |   60 [32m+[m
+ frontend/src/main.tsx                              |   16 [32m+[m
+ frontend/src/pages/AdminOrders.tsx                 |   47 [32m+[m
+ frontend/src/pages/AdminProducts.tsx               |  121 [32m+[m
+ frontend/src/pages/Cart.tsx                        |   58 [32m+[m
+ frontend/src/pages/Checkout.tsx                    |   63 [32m+[m
+ frontend/src/pages/Confirmation.tsx                |   15 [32m+[m
+ frontend/src/pages/Home.tsx                        |   63 [32m+[m
+ frontend/src/pages/Product.tsx                     |   58 [32m+[m
+ frontend/src/styles.css                            |  162 [32m+[m
+ frontend/tests/unit.test.tsx                       |   42 [32m+[m
+ frontend/tsconfig.json                             |   14 [32m+[m
+ frontend/vite.config.ts                            |   12 [32m+[m
+ package-lock.json                                  | 3646 [32m++++++++++++++++++++[m
+ package.json                                       |   19 [32m+[m
+ pyproject.toml                                     |   22 [32m+[m
+ uv.lock                                            |  464 [32m+++[m
+ 38 files changed, 5723 insertions(+), 9 deletions(-)

@@ -11,6 +11,11 @@
         "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
         "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
         "timestamp": 1796441960004
+      },
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796442269034
       }
     ],
     "2.1 `backend/app/db.py`: engine, tables `products`, `categories`, `orders`, `order_items` per design data models (TEXT string ids)": [
@@ -18,6 +23,21 @@
         "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
         "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
         "timestamp": 1796441953396
+      },
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796442322102
+      },
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796443073629
+      },
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796443077984
       }
     ],
     "2.2 `backend/app/seed.py`: on empty products table load `seed/seed-products.json` (products + categories arrays, category slug mapping: `laptop`→Laptop, `dien-thoai`→Phone, `may-tinh-bang`→Tablet, `phu-kien`→Accessory); preserve id/name/category/grade/battery/price/stock; same loader backs `npm run seed` (drop + recreate + delete orders)": [
@@ -25,6 +45,11 @@
         "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
         "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
         "timestamp": 1796441953549
+      },
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796442331235
       }
     ],
     "2.3 `backend/app/main.py`: FastAPI app, mount `/api/images/{filename}` from `seed/images/`, startup seed, CORS for the Vite origin": [
@@ -32,6 +57,11 @@
         "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
         "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
         "timestamp": 1796441953672
+      },
+      {
+        "executionId": "c58e16bc-e8fa-446b-9503-0fb492f6ef7d",
+        "chatSessionId": "sess_b61567e0-c969-4731-a109-6edc186aeb7c",
+        "timestamp": 1796442336456
       }
     ],
     "3.1 `backend/app/routes/categories.py`: `GET /api/categories` → `[{slug, name}]`": [

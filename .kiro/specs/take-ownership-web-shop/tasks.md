@@ -8,16 +8,16 @@ Fixed technical decisions (from design.md): product ids are strings end to end; 
 
 ## Tasks
 
-- [-] 1. MỐC 2 — Root package.json + pyproject.toml
+- [x] 1. MỐC 2 — Root package.json + pyproject.toml
   - Create root `package.json`: workspaces (`frontend/`), scripts `dev`, `seed`, `test`, `postinstall` running `uv sync`
   - Create `pyproject.toml` at repo root (Python 3.12, FastAPI, uvicorn, sqlalchemy, pytest), generate `uv.lock`
   - `npm install` must install both sides
   - _Requirements: 15.1, 15.2_
 
 - [ ] 2. Backend core: FastAPI app, SQLite via SQLAlchemy Core, seed on empty DB, static images
-  - [~] 2.1 `backend/app/db.py`: engine, tables `products`, `categories`, `orders`, `order_items` per design data models (TEXT string ids)
-  - [~] 2.2 `backend/app/seed.py`: on empty products table load `seed/seed-products.json` (products + categories arrays, category slug mapping: `laptop`→Laptop, `dien-thoai`→Phone, `may-tinh-bang`→Tablet, `phu-kien`→Accessory); preserve id/name/category/grade/battery/price/stock; same loader backs `npm run seed` (drop + recreate + delete orders)
-  - [~] 2.3 `backend/app/main.py`: FastAPI app, mount `/api/images/{filename}` from `seed/images/`, startup seed, CORS for the Vite origin
+  - [-] 2.1 `backend/app/db.py`: engine, tables `products`, `categories`, `orders`, `order_items` per design data models (TEXT string ids)
+  - [-] 2.2 `backend/app/seed.py`: on empty products table load `seed/seed-products.json` (products + categories arrays, category slug mapping: `laptop`→Laptop, `dien-thoai`→Phone, `may-tinh-bang`→Tablet, `phu-kien`→Accessory); preserve id/name/category/grade/battery/price/stock; same loader backs `npm run seed` (drop + recreate + delete orders)
+  - [-] 2.3 `backend/app/main.py`: FastAPI app, mount `/api/images/{filename}` from `seed/images/`, startup seed, CORS for the Vite origin
   - _Requirements: 10.1, 10.2, 10.3, 14.3, 11.1, 11.2_
 
 - [ ] 3. API products + categories

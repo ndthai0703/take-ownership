@@ -59,12 +59,11 @@ Money is stored as integers (VND); the frontend formats `190.000 ₫`. Product I
 
 ## API
 
-All product ids are strings. `category` is returned as the slug, with `category_name` resolved from the categories table for display.
+All product ids are strings. `category` is stored and returned as the English value (Laptop / Phone / Tablet / Accessory); no separate categories table, no slug.
 
 | Method | Path | Body / Query | Returns |
 |---|---|---|---|
-| GET | /api/categories | - | `[{slug, name}]` |
-| GET | /api/products | ?search=&category=&grade= | `[{id, name, category, category_name, grade, battery, price, stock, description, image}]` |
+| GET | /api/products | ?search=&category=&grade= | `[{id, name, category, grade, battery, price, stock, description, image}]` |
 | GET | /api/products/{id} | - | single product (same shape) |
 | POST | /api/products | `{id?, name, category, grade, battery, price, stock, description, image}` | created product (201) |
 | PUT | /api/products/{id} | same as POST | updated product |
@@ -75,7 +74,7 @@ All product ids are strings. `category` is returned as the slug, with `category_
 
 **Quote API** (`POST /api/quote`) is the single pricing path for the cart: the frontend sends product ids and quantities, the backend reads unit prices from the database, checks stock, and returns subtotal, shipping fee and total. The order endpoint calls the same calculation code, so the cart total shown before checkout always equals the total charged at order time. The frontend never computes a total it saves.
 
-Search (name, case-insensitive), category and grade filters are applied in SQL via SQLAlchemy Core `where` clauses; combinations AND together. Category filter uses the slug; the frontend gets category display names from `GET /api/categories`.
+Search (name, case-insensitive), category and grade filters are applied in SQL via SQLAlchemy Core `where` clauses; combinations AND together. The category filter passes the English value directly (Laptop / Phone / Tablet / Accessory); the frontend hardcodes the four display labels for the filter dropdown.
 
 ## Business Rules (backend, `app/rules/`)
 
@@ -84,7 +83,7 @@ Search (name, case-insensitive), category and grade filters are applied in SQL v
 - **Order placement**: in one transaction, re-read stock, validate, insert order + items, decrement stock. No raw SQL, single connection with `begin()`.
 - **Checkout required fields**: name, phone, email, address must all be non-empty; the backend rejects the order (400) if any is missing. Format validation of phone/email is an Extra (see below).
 - **Grades**: A (Like new, green), B (Light wear, marigold), C (Visible wear, coral), Parts (For parts, raspberry).
-- Seed script drops/recreates tables only in `npm run seed`; normal startup only seeds an empty DB. The seeder reads the `categories`, `grades` and `products` arrays from the JSON file.
+- Seed script drops/recreates tables only in `npm run seed`; normal startup only seeds an empty DB. The seeder reads the `products` array from the JSON file and maps category slugs to English values.
 
 ## Components and Interfaces
 
